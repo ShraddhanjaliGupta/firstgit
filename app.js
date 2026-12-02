@@ -80,3 +80,45 @@ const para = document.createElement('p');
 para.textContent = "Total fruits:4";
 para.id = "fruits-total";
 secondDiv.insertBefore(para, secondDiv.querySelector('ul'));
+
+const form = document.querySelector("form");
+const fruitInput = document.querySelector("#fruit-to-add");
+const fruitList = document.querySelector(".fruits");
+const existingFruits = document.querySelectorAll(".fruit");
+existingFruits.forEach(function (fruit) { 
+    const editBtn = document.createElement("button");
+    editBtn.className = "edit-btn";
+    editBtn.textContent = "Edit"
+    fruit.appendChild(editBtn);
+})
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const fruitName = fruitInput.value;
+    if (fruitName.trim() === "") {
+        return;
+    }
+    const newLi = document.createElement("li");
+    newLi.className = "fruit";
+
+    newLi.appendChild(document.createTextNode(fruitName));
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "x";
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "edit-btn";
+    editBtn.textContent = "Edit";
+    newLi.appendChild(deleteBtn);
+    newLi.appendChild(editBtn);
+
+    fruitList.appendChild(newLi);
+    fruitInput.value = ""
+});
+
+fruitList.addEventListener("click", function (event) {
+    if (event.target.classList.contains("delete-btn")) {
+        const fruit = event.target.parentElement;
+        fruitList.removeChild(fruit);
+    }
+});
